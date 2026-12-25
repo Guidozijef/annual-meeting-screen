@@ -1,0 +1,180 @@
+/**
+ * 年会大屏全局基础样式与关键帧动画。
+ * 视觉色系、比例与动画曲线与原站 flytype = "1" 1:1 对齐。
+ */
+
+:root {
+  --stage-design-height: 800px;
+  --accent-gold: #feca00;
+  --accent-gold-soft: #ffe0a0;
+  --accent-gold-hover: #ffe9a8;
+  --danger-dark-bg: rgba(50, 0, 3, 0.86);
+  --font-screen: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #000;
+  font-family: var(--font-screen);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+ul,
+li,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 自定义金色滚动条（用于超长中奖名单） */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background-color: var(--accent-gold);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-gold-hover);
+}
+
+/* 通用单行省略辅助类 */
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== 原站核心动画关键帧 ==================== */
+
+@keyframes header-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes header-exit {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+}
+
+@keyframes footer-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes footer-exit {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+}
+
+@keyframes award-box-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes award-box-shine {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  20%,
+  60% {
+    opacity: 1;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes tip-breathe {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes winner-fly-in {
+  0% {
+    opacity: 0;
+    transform: translateZ(-1000px) scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+  }
+}
